@@ -20,22 +20,23 @@ A Python tool for reconstructing relative drone flight trajectories from video u
 
 ## 📋 Table of Contents
 
-- [Pre-requirements](#pre-requirements)
-- [Installation](#installation)
-- [Quick Start](#quick-start)
-- [Usage](#usage)
+- [🔧 Pre-requirements](#pre-requirements)
+- [📥 Installation](#installation)
+- [🚀 Quick Start](#quick-start)
+- [📖 Usage](#usage)
   - [Batch Mode](#batch-mode)
   - [Live Mode](#live-mode)
-- [CLI Arguments](#cli-arguments)
-- [Output Files](#output-files)
-- [Algorithms](#algorithms)
-- [Performance](#performance)
-- [Limitations](#limitations)
-- [Examples](#examples)
-- [Troubleshooting](#troubleshooting)
-- [Architecture](#architecture)
-- [License](#license)
+- [⚙️ CLI Arguments](#cli-arguments)
+- [📁 Output Files](#output-files)
+- [🔬 Algorithms](#algorithms)
+- [⚡ Performance](#performance)
+- [⚠️ Limitations](#limitations)
+- [📚 Examples](#examples)
+- [🔧 Troubleshooting](#troubleshooting)
+- [🏗️ Architecture](#architecture)
+- [📄 License](#license)
 
+<a id="pre-requirements"></a>
 ## 🔧 Pre-requirements
 
 ### System Requirements
@@ -52,6 +53,7 @@ A Python tool for reconstructing relative drone flight trajectories from video u
 
 All dependencies are listed in `requirements.txt`.
 
+<a id="installation"></a>
 ## 📥 Installation
 
 ### 1. Clone or Download
@@ -76,6 +78,7 @@ python main.py --help
 
 You should see the help message with all available options.
 
+<a id="quick-start"></a>
 ## 🚀 Quick Start
 
 ### Batch Mode (Basic)
@@ -96,6 +99,7 @@ Quick processing for testing:
 python main.py --video video.mp4 --step 10 --no-show
 ```
 
+<a id="usage"></a>
 ## 📖 Usage
 
 ### Batch Mode
@@ -215,6 +219,7 @@ python main.py --video video.mp4 --live \
   --step 2
 ```
 
+<a id="cli-arguments"></a>
 ## ⚙️ CLI Arguments
 
 ### Basic Arguments
@@ -243,6 +248,7 @@ python main.py --video video.mp4 --live \
 
 **Note:** `--live` and `--no-show` are incompatible.
 
+<a id="output-files"></a>
 ## 📁 Output Files
 
 All files are saved to the output directory with timestamps:
@@ -305,6 +311,7 @@ When saving frames in live mode (press `s`):
 - **File**: `live_frame_YYYYMMDD_HHMMSS.png`
 - **Location**: Output directory
 
+<a id="algorithms"></a>
 ## 🔬 Algorithms
 
 ### Farneback (Dense Optical Flow)
@@ -379,6 +386,7 @@ min_distance = 10      # Minimum pixel distance between features
 | **Best scenario** | Textured terrain | Structured scenes |
 | **Processing (1920x1080)** | ~45-60 min | ~20-30 min |
 
+<a id="performance"></a>
 ## ⚡ Performance
 
 ### Expected Speed
@@ -422,6 +430,7 @@ python main.py --video video.mp4 --live \
   --step 2
 ```
 
+<a id="limitations"></a>
 ## ⚠️ Limitations
 
 ### 1. Drift Accumulation
@@ -465,6 +474,7 @@ python main.py --video video.mp4 --live \
   - True distance traveled
   - Absolute altitude
 
+<a id="examples"></a>
 ## 📚 Examples
 
 ### Scenario 1: Quick Preview
@@ -518,6 +528,7 @@ python main.py --video video.mp4 \
 ```
 **Result**: Saved files, no GUI needed
 
+<a id="troubleshooting"></a>
 ## 🔧 Troubleshooting
 
 ### Problem: "No features detected" (Lucas-Kanade)
@@ -568,6 +579,7 @@ python main.py --video video.mp4 --live \
 **Solution:**
 - Remove `--no-show` flag when using `--live`
 
+<a id="architecture"></a>
 ## 🏗️ Architecture
 
 ### Project Structure
@@ -653,6 +665,7 @@ elif config.method == "my-method":
 parser.add_argument('--method', choices=['farneback', 'lucas-kanade', 'my-method'])
 ```
 
+<a id="license"></a>
 ## 📄 License
 
 This tool is provided for **educational and research purposes**.
